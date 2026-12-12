@@ -1,115 +1,150 @@
-import webbrowser
+import os
+import re
 import threading
-from fastapi import FastAPI, UploadFile, File, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-import shutil, os, threading
 
-from backend.ai_service import ask_ai, get_ai_status
-from backend.rag.ingest import ingest_pdf, ingest_business_docs
+from backend.config import KNOWLEDGE_DIR, UPLOAD_DIR, FRONTEND_DIR, MAX_UPLOAD_MB
+from backend.ai_service import answer_question, reset_memory, get_ai_status
+from backend.rag.ingest import ingest_knowledge_base, ingest_upload
+from backend import sessions
 
-app = FastAPI(title="AI Business Assistant API")
+app = FastAPI(title="BizAssist API")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{4,40}$")
+kb_state = {"status": "indexing", "documents": []}
 
-UPLOAD_DIR = "data/uploads"
-BUSINESS_DOCS_DIR = "docs"
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-os.makedirs(BUSINESS_DOCS_DIR, exist_ok=True)
 
-# Pre-load business docs on startup
+def _check_session(session_id: str) -> str:
+    if not SESSION_RE.match(session_id or ""):
+        raise HTTPException(status_code=400, detail="Invalid session id.")
+    sessions.touch(session_id)
+    return session_id
+
+
+def _index_knowledge_base():
+    try:
+        kb_state["documents"] = ingest_knowledge_base(KNOWLEDGE_DIR)
+        kb_state["status"] = "ready"
+    except Exception as e:
+        print(f"[startup] knowledge base indexing failed: {e}")
+        kb_state["status"] = "error"
+
+
 @app.on_event("startup")
-async def startup_event():
-    threading.Thread(target=ingest_business_docs, args=(BUSINESS_DOCS_DIR,), daemon=True).start()
-    threading.Timer(1.5, lambda: webbrowser.open("http://127.0.0.1:8000")).start()
-    """Ingest all PDFs in /docs folder as business knowledge on startup"""
-    threading.Thread(target=ingest_business_docs, args=(BUSINESS_DOCS_DIR,), daemon=True).start()
+def startup():
+    sessions.clear_leftovers()
+    sessions.start_cleanup()
+    # Index company documents in the background so the server starts immediately
+    threading.Thread(target=_index_knowledge_base, daemon=True).start()
 
-# ── Serve frontend ──────────────────────────────────────────────────────────
-app.mount("/static", StaticFiles(directory="frontend"), name="static")
+
+# ── Frontend ────────────────────────────────────────────────────────────────
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+
 
 @app.get("/")
 def serve_frontend():
-    return FileResponse(os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend", "index.html"))
+    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
 
-# ── Health ──────────────────────────────────────────────────────────────────
+
+# ── Status ──────────────────────────────────────────────────────────────────
 @app.get("/api/status")
 def status():
-    return get_ai_status()
+    return {**get_ai_status(), "knowledge_base": kb_state["status"]}
+
 
 # ── Chat ────────────────────────────────────────────────────────────────────
 class ChatRequest(BaseModel):
     question: str
-    session_id: str = "default"
+    session_id: str
     use_uploaded: bool = True
     use_business_docs: bool = True
 
+
 @app.post("/api/chat")
 async def chat(req: ChatRequest):
+    _check_session(req.session_id)
+    question = req.question.strip()
+    if not question:
+        raise HTTPException(status_code=400, detail="Question is empty.")
+    if not (req.use_uploaded or req.use_business_docs):
+        raise HTTPException(status_code=400, detail="Select at least one document source.")
     try:
-        answer = ask_ai(
-            question=req.question,
-            session_id=req.session_id,
-            use_uploaded=req.use_uploaded,
-            use_business_docs=req.use_business_docs,
+        result = await run_in_threadpool(
+            answer_question, question, req.session_id,
+            req.use_business_docs, req.use_uploaded,
         )
-        return {"answer": answer, "session_id": req.session_id}
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-# ── Upload PDF ───────────────────────────────────────────────────────────────
-@app.post("/api/upload")
-async def upload_pdf(file: UploadFile = File(...), session_id: str = "default"):
-    if not file.filename.lower().endswith(".pdf"):
-        raise HTTPException(status_code=400, detail="Only PDF files are supported.")
-
-    safe_name = file.filename.replace(" ", "_")
-    file_path = os.path.join(UPLOAD_DIR, f"{session_id}_{safe_name}")
-
-    with open(file_path, "wb") as f:
-        shutil.copyfileobj(file.file, f)
-
-    # Ingest asynchronously so response is immediate
-    threading.Thread(target=ingest_pdf, args=(file_path, session_id), daemon=True).start()
-
+        print(f"[chat] error: {e}")
+        raise HTTPException(status_code=502, detail="The AI service is unavailable right now. Please try again.")
     return {
-        "message": f"'{file.filename}' uploaded successfully. Processing…",
-        "filename": file.filename,
-        "session_id": session_id,
+        "answer": result["answer"],
+        "sources": result["sources"],
+        "standalone_question": result["standalone_question"],
     }
 
-# ── List documents ───────────────────────────────────────────────────────────
-@app.get("/api/documents")
-def list_documents():
-    business = []
-    if os.path.exists(BUSINESS_DOCS_DIR):
-        business = [f for f in os.listdir(BUSINESS_DOCS_DIR) if f.lower().endswith(".pdf")]
 
-    uploaded = []
-    if os.path.exists(UPLOAD_DIR):
-        uploaded = list({
-            f.split("_", 1)[1] for f in os.listdir(UPLOAD_DIR) if f.lower().endswith(".pdf")
-        })
+@app.post("/api/reset")
+def reset(session_id: str = Form(...)):
+    """New conversation: clear chat memory, keep this session's files."""
+    reset_memory(_check_session(session_id))
+    return {"ok": True}
 
-    return {"business_docs": business, "uploaded_docs": uploaded}
 
-# ── Admin: add business doc ──────────────────────────────────────────────────
-@app.post("/api/admin/upload-business-doc")
-async def upload_business_doc(file: UploadFile = File(...)):
-    if not file.filename.lower().endswith(".pdf"):
+@app.post("/api/end")
+def end(session_id: str = Form(...)):
+    """Called when the tab is refreshed or closed: delete the session's files."""
+    if SESSION_RE.match(session_id or ""):
+        sessions.end_session(session_id)
+    return {"ok": True}
+
+
+# ── Upload ──────────────────────────────────────────────────────────────────
+@app.post("/api/upload")
+async def upload_pdf(file: UploadFile = File(...), session_id: str = Form(...)):
+    _check_session(session_id)
+    name = os.path.basename(file.filename or "").replace(" ", "_")
+    if not name.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are supported.")
 
-    file_path = os.path.join(BUSINESS_DOCS_DIR, file.filename)
-    with open(file_path, "wb") as f:
-        shutil.copyfileobj(file.file, f)
+    data = await file.read()
+    if len(data) > MAX_UPLOAD_MB * 1024 * 1024:
+        raise HTTPException(status_code=400, detail=f"File is larger than {MAX_UPLOAD_MB} MB.")
 
-    threading.Thread(target=ingest_pdf, args=(file_path, "business"), daemon=True).start()
-    return {"message": f"Business document '{file.filename}' added and being indexed."}
+    folder = os.path.join(UPLOAD_DIR, session_id)
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, name)
+    with open(path, "wb") as f:
+        f.write(data)
+
+    # Indexed before responding, so the file is searchable as soon as the user sees "ready"
+    try:
+        chunks = await run_in_threadpool(ingest_upload, path, session_id)
+    except ValueError as e:
+        os.remove(path)
+        raise HTTPException(status_code=400, detail=str(e))
+
+    return {"filename": name, "chunks": chunks}
+
+
+# ── Documents ───────────────────────────────────────────────────────────────
+@app.get("/api/documents")
+def list_documents(session_id: str):
+    _check_session(session_id)
+    folder = os.path.join(UPLOAD_DIR, session_id)
+    uploaded = sorted(os.listdir(folder)) if os.path.isdir(folder) else []
+    return {
+        "business_docs": kb_state["documents"],
+        "uploaded_docs": uploaded,
+        "knowledge_base": kb_state["status"],
+    }
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("backend.main:app", host="0.0.0.0", port=int(os.getenv("PORT", 8000)))

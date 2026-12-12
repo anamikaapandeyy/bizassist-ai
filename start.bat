@@ -1,18 +1,8 @@
 @echo off
-title BizAssist AI - Starting...
+title BizAssist
 cd /d "%~dp0"
-echo.
-echo  ╔══════════════════════════════════════╗
-echo  ║     BizAssist AI - Starting Up       ║
-echo  ║     Please wait...                   ║
-echo  ╚══════════════════════════════════════╝
-echo.
 call venv\Scripts\activate
-echo  ✓ Virtual environment activated
-echo  ✓ Starting server on http://127.0.0.1:8000
-echo  ✓ Browser will open automatically
-echo.
-echo  Press Ctrl+C to stop the server
-echo.
+echo Starting BizAssist on http://127.0.0.1:8000  (press Ctrl+C to stop)
+start "" cmd /c "timeout /t 5 >nul & start http://127.0.0.1:8000"
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 pause

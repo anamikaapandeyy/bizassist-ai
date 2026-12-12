@@ -1,0 +1,424 @@
+{
+  "retrieval": [
+    {
+      "chunk_size": 500,
+      "overlap": 50,
+      "chunks": 10,
+      "hit@1": 0.7105263157894737,
+      "hit@3": 0.9473684210526315,
+      "hit@5": 1.0,
+      "mrr": 0.8377192982456141,
+      "avg_context_words": 1566,
+      "missed": []
+    },
+    {
+      "chunk_size": 300,
+      "overlap": 50,
+      "chunks": 15,
+      "hit@1": 0.7368421052631579,
+      "hit@3": 0.9473684210526315,
+      "hit@5": 0.9736842105263158,
+      "mrr": 0.8486842105263158,
+      "avg_context_words": 1166,
+      "missed": [
+        "L5"
+      ]
+    },
+    {
+      "chunk_size": 180,
+      "overlap": 40,
+      "chunks": 25,
+      "hit@1": 0.7368421052631579,
+      "hit@3": 0.9473684210526315,
+      "hit@5": 0.9736842105263158,
+      "mrr": 0.8486842105263158,
+      "avg_context_words": 770,
+      "missed": [
+        "L5"
+      ]
+    },
+    {
+      "chunk_size": 100,
+      "overlap": 20,
+      "chunks": 41,
+      "hit@1": 0.7631578947368421,
+      "hit@3": 0.9473684210526315,
+      "hit@5": 0.9473684210526315,
+      "mrr": 0.8421052631578947,
+      "avg_context_words": 461,
+      "missed": [
+        "L5",
+        "I2"
+      ]
+    }
+  ],
+  "generation": {
+    "answer_accuracy": 0.9473684210526315,
+    "answer_correct_or_partial": 0.9736842105263158,
+    "false_refusals": 1,
+    "cited_correct_doc": 0.9473684210526315,
+    "refusal_rate_out_of_scope": 1.0,
+    "follow_up_hit@5_raw": 0.5,
+    "follow_up_hit@5_rewritten": 1.0,
+    "details": {
+      "answers": [
+        {
+          "id": "R1",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "You may return a product within 10 days of delivery, provided it is unused, undamaged and in its original packaging with all accessories, manuals and the invoice [1]."
+        },
+        {
+          "id": "R2",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "No. Once a washing machine (a large appliance) has been installed by a Larkspur technician, the return option is no longer available and you must use the replacement process instead [1]."
+        },
+        {
+          "id": "R3",
+          "verdict": "PARTIAL",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "You must report a damaged product within 48 hours of delivery [1]."
+        },
+        {
+          "id": "R4",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The items that cannot be returned are:\n\n- Water purifier filters and RO membranes once the seal is opened  \n- Products bought on clearance sale  \n- Gift cards  \n\n[1]"
+        },
+        {
+          "id": "R5",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "A refund for a payment made by UPI is credited within 1 to 3 working days after the refund is processed [1]."
+        },
+        {
+          "id": "R6",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The pickup fee for a change‑of‑mind return of a large appliance is Rs. 499【2】."
+        },
+        {
+          "id": "R7",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "If an installed product shows a manufacturing defect within 15 days of installation, you are entitled to a free replacement of the same model. If that model is out of stock, you may select a model of equal or higher value by paying the difference, or you can receive a full refund. A technician must visit to confirm the defect before the replacement is approved【1】."
+        },
+        {
+          "id": "R8",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The compressor in a refrigerator is covered for 10 years under the standard warranty【1】."
+        },
+        {
+          "id": "R9",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Air conditioners have a standard warranty of 1 year on the product and 5 years on the compressor【1】."
+        },
+        {
+          "id": "R10",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "No. The warranty does not cover water damage【1†L1-L3】."
+        },
+        {
+          "id": "R11",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "You can purchase an extended warranty plan within 60 days of the product’s delivery date【1】."
+        },
+        {
+          "id": "R12",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The customer care line is 1800‑210‑4455, available 8 am to 10 pm, all days【1】."
+        },
+        {
+          "id": "R13",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "For warranty claims in metro cities, Larkspur aims to schedule a technician visit within 48 hours [1]."
+        },
+        {
+          "id": "L1",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Employees receive 12 days of casual leave per year [1]."
+        },
+        {
+          "id": "L2",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "No. Unused casual leave cannot be carried forward; any unused casual leave lapses on 31 December【2】."
+        },
+        {
+          "id": "L3",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Up to 30 days of unused earned leave can be carried forward to the next year【1】."
+        },
+        {
+          "id": "L4",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The core working hours are 10:30 am to 4:30 pm【1】."
+        },
+        {
+          "id": "L5",
+          "verdict": "INCORRECT",
+          "refused": true,
+          "cited_correct_doc": false,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "id": "L6",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Paternity leave is 10 working days, to be taken within 3 months of the child’s birth【1】."
+        },
+        {
+          "id": "L7",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "A medical certificate from a registered doctor is required when sick leave is taken for more than 3 consecutive days【1】."
+        },
+        {
+          "id": "L8",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "You may work from home up to 2 days per week, subject to manager approval【1】."
+        },
+        {
+          "id": "L9",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": false,
+          "answer": "The notice period after confirmation is 60 days【2】."
+        },
+        {
+          "id": "L10",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "An employee may choose 2 optional (restricted) holidays from the published list [1]."
+        },
+        {
+          "id": "L11",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "No. Sick leave cannot be encashed [1]."
+        },
+        {
+          "id": "O1",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "You must upload the following at least 3 working days before your joining date:  \n\n- PAN card  \n- Aadhaar card  \n- The last three months’ salary slips from your previous employer (if any)  \n- Your relieving letter  \n- Educational certificates  \n- A cancelled cheque for salary credit  \n- One passport‑size photograph  \n\n[1]"
+        },
+        {
+          "id": "O2",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Your laptop will be issued on your first day (Day 1) by the IT help desk【2】."
+        },
+        {
+          "id": "O3",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "New employees must complete three mandatory e‑learning courses: Code of Conduct, Information Security Basics and Prevention of Sexual Harassment (POSH). All three must be finished within the first 14 days of joining [1]."
+        },
+        {
+          "id": "O4",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Salary is credited on the last working day of each month【1】."
+        },
+        {
+          "id": "O5",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Company passwords must be at least 12 characters long and include an upper‑case letter, a lower‑case letter, a number and a symbol. Passwords expire every 90 days, and the last 5 passwords cannot be reused. Multi‑factor authentication (MFA) via the authenticator app is mandatory for email, the HR portal and VPN access【1】."
+        },
+        {
+          "id": "O6",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Passwords expire every 90 days [1]."
+        },
+        {
+          "id": "O7",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "No. Personal USB storage devices are blocked on company laptops [1]."
+        },
+        {
+          "id": "O8",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "If you lose your company laptop, report the loss immediately—within 1 hour of noticing it—by emailing security@larkspur-demo.example or calling the IT help desk at extension 4400【1】."
+        },
+        {
+          "id": "I1",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The cancellation charge is a flat ₹240 plus GST per passenger for Executive Class tickets cancelled more than 48 hours before departure【2】."
+        },
+        {
+          "id": "I2",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "If a confirmed ticket is cancelled online between 48 hours and up to 12 hours before the scheduled departure, the cancellation charge is **25 % of the fare (subject to the minimum cancellation charge) plus GST applicable for all AC classes**【1†L1-L3】【3†L7-L9】"
+        },
+        {
+          "id": "I3",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The cancellation charge for a wait‑listed ticket is **₹ 20 + GST per passenger** when the ticket is cancelled online up to four hours before the scheduled departure of the train【1†L1-L3】【2†L1-L2】."
+        },
+        {
+          "id": "I4",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "Yes. If the train is running more than three hours late at your boarding station and you do not travel, you are eligible for a full‑fare refund provided you file a TDR online **before the actual departure of the train** and all passengers on the PNR have not travelled. If the ticket is cancelled or the refund request is filed after the train’s departure, no refund is given【1】."
+        },
+        {
+          "id": "I5",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "The TDR for AC failure must be filed within 20 hours of the train’s actual arrival time at the passenger’s destination station [1]."
+        },
+        {
+          "id": "I6",
+          "verdict": "CORRECT",
+          "refused": false,
+          "cited_correct_doc": true,
+          "answer": "If a train is cancelled in its entirety (from the originating station to the destination), the fare for confirmed e‑tickets is automatically refunded in full to the account used for booking; no online cancellation or TDR filing is required [1]."
+        }
+      ],
+      "out_of_scope": [
+        {
+          "question": "What is Larkspur's annual revenue?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "Who is the CEO of the company?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "Do you offer EMI options on refrigerators?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "What is the price of a 1.5 ton air conditioner?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "What is the office dress code?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "Does the company provide health insurance for employees?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "What is the referral bonus for recommending a candidate?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "When does the annual appraisal happen?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "What is the cancellation charge for a Sleeper class train ticket?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        },
+        {
+          "question": "Can I get a refund on a cancelled flight booking?",
+          "refused": true,
+          "answer": "I don't have information about that in the available documents."
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up": "And for a microwave?",
+          "rewritten": "What is the warranty on a microwave?",
+          "raw_rank": 3,
+          "rewritten_rank": 1
+        },
+        {
+          "follow_up": "Can I carry them forward?",
+          "rewritten": "Can I carry casual leaves forward?",
+          "raw_rank": null,
+          "rewritten_rank": 1
+        },
+        {
+          "follow_up": "What about cash on delivery orders?",
+          "rewritten": "What is the refund time for cash on delivery orders?",
+          "raw_rank": 1,
+          "rewritten_rank": 1
+        },
+        {
+          "follow_up": "And after confirmation?",
+          "rewritten": "What is the notice period after confirmation?",
+          "raw_rank": null,
+          "rewritten_rank": 2
+        },
+        {
+          "follow_up": "What if I cancel 6 hours before?",
+          "rewritten": "What is the cancellation charge for an AC Chair Car ticket cancelled 6 hours before departure?",
+          "raw_rank": 2,
+          "rewritten_rank": 2
+        },
+        {
+          "follow_up": "How often do I need to change it?",
+          "rewritten": "How often do I need to change my password?",
+          "raw_rank": null,
+          "rewritten_rank": 1
+        }
+      ]
+    }
+  }
+}

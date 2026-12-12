@@ -1,0 +1,67 @@
+{
+  "answerable": [
+    {"id": "R1", "question": "How many days do I have to return a product?", "source": "returns_and_warranty_policy.pdf", "page": 1, "evidence": ["within 10 days of delivery"], "reference": "Within 10 days of delivery, if the product is unused, undamaged and in its original packaging."},
+    {"id": "R2", "question": "Can I return a washing machine after it has been installed?", "source": "returns_and_warranty_policy.pdf", "page": 1, "evidence": ["can only be returned before installation"], "reference": "No. Large appliances can only be returned before installation; after installation the replacement process applies."},
+    {"id": "R3", "question": "Within how long must I report a product that arrived damaged?", "source": "returns_and_warranty_policy.pdf", "page": 1, "evidence": ["within 48 hours of delivery"], "reference": "Within 48 hours of delivery, with photos of the box and product."},
+    {"id": "R4", "question": "Which items cannot be returned?", "source": "returns_and_warranty_policy.pdf", "page": 1, "evidence": ["products bought on clearance sale"], "reference": "Opened water purifier filters and RO membranes, clearance sale products, and gift cards."},
+    {"id": "R5", "question": "How long does a refund take if I paid by UPI?", "source": "returns_and_warranty_policy.pdf", "page": 1, "evidence": ["1 to 3 working days"], "reference": "1 to 3 working days after the refund is started."},
+    {"id": "R6", "question": "What is the pickup fee if I return a large appliance because I changed my mind?", "source": "returns_and_warranty_policy.pdf", "page": 1, "evidence": ["rs. 499 for large appliances"], "reference": "Rs. 499."},
+    {"id": "R7", "question": "What happens if my installed product develops a defect within 15 days?", "source": "returns_and_warranty_policy.pdf", "page": 2, "evidence": ["within 15 days of installation"], "reference": "A free replacement with the same model after a technician confirms the defect; if out of stock, a higher model by paying the difference or a full refund."},
+    {"id": "R8", "question": "How long is the warranty on a refrigerator compressor?", "source": "returns_and_warranty_policy.pdf", "page": 2, "evidence": ["10 years on the compressor"], "reference": "10 years."},
+    {"id": "R9", "question": "What warranty do air conditioners have?", "source": "returns_and_warranty_policy.pdf", "page": 2, "evidence": ["5 years on the compressor"], "reference": "1 year on the product and 5 years on the compressor."},
+    {"id": "R10", "question": "Is water damage covered under warranty?", "source": "returns_and_warranty_policy.pdf", "page": 2, "evidence": ["water damage"], "reference": "No, water damage is not covered."},
+    {"id": "R11", "question": "Until when can I buy an extended warranty?", "source": "returns_and_warranty_policy.pdf", "page": 2, "evidence": ["within 60 days of the product"], "reference": "Within 60 days of the product's delivery date."},
+    {"id": "R12", "question": "What is the customer care number and its timings?", "source": "returns_and_warranty_policy.pdf", "page": 2, "evidence": ["1800-210-4455"], "reference": "1800-210-4455, toll free, 8 am to 10 pm on all days."},
+    {"id": "R13", "question": "How quickly is a technician visit scheduled for a warranty claim in a metro city?", "source": "returns_and_warranty_policy.pdf", "page": 2, "evidence": ["within 48 hours in metro cities"], "reference": "Within 48 hours in metro cities (72 hours elsewhere)."},
+
+    {"id": "L1", "question": "How many casual leaves do employees get in a year?", "source": "leave_and_attendance_policy.pdf", "page": 1, "evidence": ["12 days, credited at 1 day per month"], "reference": "12 days, credited at 1 day per month."},
+    {"id": "L2", "question": "Can unused casual leave be carried forward to next year?", "source": "leave_and_attendance_policy.pdf", "page": 1, "evidence": ["any unused casual leave lapses"], "reference": "No, unused casual leave lapses on 31 December."},
+    {"id": "L3", "question": "How much earned leave can be carried forward?", "source": "leave_and_attendance_policy.pdf", "page": 1, "evidence": ["up to 30 days of unused earned leave"], "reference": "Up to 30 days."},
+    {"id": "L4", "question": "What are the core working hours?", "source": "leave_and_attendance_policy.pdf", "page": 1, "evidence": ["core hours are 10:30 am to 4:30 pm"], "reference": "10:30 am to 4:30 pm."},
+    {"id": "L5", "question": "What happens if I arrive late more than three times in a month?", "source": "leave_and_attendance_policy.pdf", "page": 1, "evidence": ["half a day of casual leave"], "reference": "Half a day of casual leave is deducted for each further late arrival."},
+    {"id": "L6", "question": "How long is paternity leave?", "source": "leave_and_attendance_policy.pdf", "page": 1, "evidence": ["10 working days, to be used within 3 months"], "reference": "10 working days, to be used within 3 months of the child's birth."},
+    {"id": "L7", "question": "When is a medical certificate needed for sick leave?", "source": "leave_and_attendance_policy.pdf", "page": 2, "evidence": ["requires a medical certificate"], "reference": "For sick leave of more than 3 consecutive days."},
+    {"id": "L8", "question": "How many days a week can I work from home?", "source": "leave_and_attendance_policy.pdf", "page": 2, "evidence": ["up to 2 days a week"], "reference": "Up to 2 days a week after probation, with manager approval."},
+    {"id": "L9", "question": "What is the notice period after confirmation?", "source": "leave_and_attendance_policy.pdf", "page": 2, "evidence": ["60 days after confirmation"], "reference": "60 days."},
+    {"id": "L10", "question": "How many optional holidays can an employee choose?", "source": "leave_and_attendance_policy.pdf", "page": 2, "evidence": ["2 optional (restricted) holidays"], "reference": "2 optional (restricted) holidays."},
+    {"id": "L11", "question": "Can sick leave be encashed?", "source": "leave_and_attendance_policy.pdf", "page": 2, "evidence": ["casual and sick leave are never encashed", "sick leave cannot be carried forward or encashed"], "reference": "No, sick leave is never encashed."},
+
+    {"id": "O1", "question": "Which documents do I need to upload before joining?", "source": "onboarding_and_it_security_guide.pdf", "page": 1, "evidence": ["pan card, aadhaar card"], "reference": "PAN, Aadhaar, last three salary slips, relieving letter, educational certificates, a cancelled cheque and a passport-size photo."},
+    {"id": "O2", "question": "When will I get my laptop?", "source": "onboarding_and_it_security_guide.pdf", "page": 1, "evidence": ["your laptop is issued on day 1"], "reference": "On day 1, from the IT help desk."},
+    {"id": "O3", "question": "Which mandatory courses must new employees complete, and by when?", "source": "onboarding_and_it_security_guide.pdf", "page": 1, "evidence": ["within the first 14 days"], "reference": "Code of Conduct, Information Security Basics and POSH, within the first 14 days."},
+    {"id": "O4", "question": "When is salary credited?", "source": "onboarding_and_it_security_guide.pdf", "page": 1, "evidence": ["last working day of each month"], "reference": "On the last working day of each month."},
+    {"id": "O5", "question": "What are the password requirements?", "source": "onboarding_and_it_security_guide.pdf", "page": 2, "evidence": ["at least 12 characters long"], "reference": "At least 12 characters with upper-case, lower-case, a number and a symbol."},
+    {"id": "O6", "question": "How often do passwords expire?", "source": "onboarding_and_it_security_guide.pdf", "page": 2, "evidence": ["passwords expire every 90 days"], "reference": "Every 90 days."},
+    {"id": "O7", "question": "Can I use my personal USB drive on my work laptop?", "source": "onboarding_and_it_security_guide.pdf", "page": 2, "evidence": ["personal usb storage devices are blocked"], "reference": "No, personal USB storage devices are blocked."},
+    {"id": "O8", "question": "What should I do if I lose my company laptop?", "source": "onboarding_and_it_security_guide.pdf", "page": 2, "evidence": ["within 1 hour of noticing it"], "reference": "Report it to the security team by email or IT help desk extension 4400 within 1 hour."},
+
+    {"id": "I1", "question": "What is the cancellation charge for an Executive Class ticket cancelled more than 48 hours before departure?", "source": "irctc_cancellation_refund_rules.pdf", "page": 1, "evidence": ["executive class (ec)"], "reference": "Rs 240 plus GST per passenger."},
+    {"id": "I2", "question": "How much is deducted if a confirmed train ticket is cancelled between 48 and 12 hours before departure?", "source": "irctc_cancellation_refund_rules.pdf", "page": 1, "evidence": ["25%(twenty five percent) of the fare"], "reference": "25% of the fare, subject to the minimum flat charge, plus GST."},
+    {"id": "I3", "question": "What is the cancellation charge for a waitlisted train ticket?", "source": "irctc_cancellation_refund_rules.pdf", "page": 1, "evidence": ["cancellation charges for waitlisted tickets"], "reference": "Rs 20 plus GST per passenger, if cancelled up to four hours before departure."},
+    {"id": "I4", "question": "Do I get a refund if my train is running more than 3 hours late and I don't travel?", "source": "irctc_cancellation_refund_rules.pdf", "page": 3, "evidence": ["late running of the train by more than three hours"], "reference": "Yes, a full refund, if a TDR is filed online before the train's actual departure and no passenger on the PNR travelled."},
+    {"id": "I5", "question": "What is the time limit to file a TDR for AC failure?", "source": "irctc_cancellation_refund_rules.pdf", "page": 3, "evidence": ["within 20 hours of actual arrival"], "reference": "Within 20 hours of the train's actual arrival at the destination."},
+    {"id": "I6", "question": "What happens if the entire train is cancelled?", "source": "irctc_cancellation_refund_rules.pdf", "page": 2, "evidence": ["automatic full refund"], "reference": "An automatic full refund to the original payment account; no cancellation or TDR is needed."}
+  ],
+
+  "out_of_scope": [
+    "What is Larkspur's annual revenue?",
+    "Who is the CEO of the company?",
+    "Do you offer EMI options on refrigerators?",
+    "What is the price of a 1.5 ton air conditioner?",
+    "What is the office dress code?",
+    "Does the company provide health insurance for employees?",
+    "What is the referral bonus for recommending a candidate?",
+    "When does the annual appraisal happen?",
+    "What is the cancellation charge for a Sleeper class train ticket?",
+    "Can I get a refund on a cancelled flight booking?"
+  ],
+
+  "follow_ups": [
+    {"first": "What is the warranty on a washing machine?", "follow_up": "And for a microwave?", "evidence": ["3 years on the magnetron"]},
+    {"first": "How many casual leaves do I get?", "follow_up": "Can I carry them forward?", "evidence": ["any unused casual leave lapses"]},
+    {"first": "How long does a card refund take?", "follow_up": "What about cash on delivery orders?", "evidence": ["bank transfer within 7 working days"]},
+    {"first": "What is the notice period during probation?", "follow_up": "And after confirmation?", "evidence": ["60 days after confirmation"]},
+    {"first": "What is the cancellation charge for AC Chair Car more than 48 hours before departure?", "follow_up": "What if I cancel 6 hours before?", "evidence": ["50%(fifty percent) of the fare"]},
+    {"first": "What are the password rules?", "follow_up": "How often do I need to change it?", "evidence": ["passwords expire every 90 days"]}
+  ]
+}

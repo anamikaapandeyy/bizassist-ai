@@ -1,101 +1,84 @@
 """
 rag/ingest.py
-Handles PDF ingestion into ChromaDB vector store.
-Two collections:
-  • "business_knowledge" — pre-loaded company docs from /docs
-  • "session_<id>"       — per-user uploaded PDFs
+Reads PDFs page by page, splits each page into overlapping word chunks
+and stores them in ChromaDB with their source file and page number.
 """
 
 import os
-import chromadb
-from chromadb.utils import embedding_functions
 from pypdf import PdfReader
 
-# ── ChromaDB setup ───────────────────────────────────────────────────────────
-CHROMA_DIR = "data/chroma_db"
-os.makedirs(CHROMA_DIR, exist_ok=True)
-
-client = chromadb.PersistentClient(path=CHROMA_DIR)
-
-# Use sentence-transformers (free, runs locally — no API key needed for embeddings)
-embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
-    model_name="all-MiniLM-L6-v2"
-)
-
-BUSINESS_COLLECTION = "business_knowledge"
+from backend.config import CHUNK_SIZE, CHUNK_OVERLAP
+from backend.rag.store import BUSINESS_COLLECTION, get_collection, session_collection_name
 
 
-def _get_or_create_collection(name: str):
-    return client.get_or_create_collection(
-        name=name,
-        embedding_function=embedding_fn,
-        metadata={"hnsw:space": "cosine"},
-    )
+def extract_pages(path: str) -> list[tuple[int, str]]:
+    """Return (page_number, text) for every page that has text."""
+    reader = PdfReader(path)
+    pages = []
+    for i, page in enumerate(reader.pages, start=1):
+        text = page.extract_text() or ""
+        if text.strip():
+            pages.append((i, text))
+    return pages
 
 
-def _chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list[str]:
-    """Split text into overlapping chunks."""
+def chunk_words(text: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
+    """Split text into chunks of `size` words, each overlapping the previous by `overlap` words."""
     words = text.split()
+    step = max(1, size - overlap)
     chunks = []
-    i = 0
-    while i < len(words):
-        chunk = " ".join(words[i : i + chunk_size])
-        if chunk.strip():
-            chunks.append(chunk.strip())
-        i += chunk_size - overlap
+    for start in range(0, len(words), step):
+        chunk = " ".join(words[start:start + size])
+        if chunk:
+            chunks.append(chunk)
+        if start + size >= len(words):
+            break
     return chunks
 
 
-def _extract_text_from_pdf(path: str) -> str:
-    reader = PdfReader(path)
-    texts = []
-    for page in reader.pages:
-        t = page.extract_text()
-        if t:
-            texts.append(t)
-    return "\n".join(texts)
+def build_chunks(path: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP):
+    """Chunk a PDF page by page so every chunk keeps a single page number."""
+    filename = os.path.basename(path)
+    docs, metas, ids = [], [], []
+    for page_no, text in extract_pages(path):
+        for j, chunk in enumerate(chunk_words(text, size, overlap)):
+            docs.append(chunk)
+            metas.append({"source": filename, "page": page_no})
+            ids.append(f"{filename}::p{page_no}::c{j}")
+    return docs, metas, ids
 
 
-def ingest_pdf(file_path: str, session_id: str = "default"):
-    """Ingest a single PDF into the appropriate collection."""
-    print(f"[INGEST] Starting: {file_path} → session={session_id}")
+def ingest_pdf(file_path: str, collection_name: str) -> int:
+    """Index one PDF into a collection. Returns the number of chunks stored."""
+    collection = get_collection(collection_name)
+    docs, metas, ids = build_chunks(file_path)
+    if not docs:
+        raise ValueError("No text found in this PDF. It may be a scanned image.")
 
-    collection_name = BUSINESS_COLLECTION if session_id == "business" else f"session_{session_id}"
-    collection = _get_or_create_collection(collection_name)
-
-    text = _extract_text_from_pdf(file_path)
-    if not text.strip():
-        print(f"[INGEST] Warning: no text extracted from {file_path}")
-        return
-
-    chunks = _chunk_text(text)
+    # Re-uploading the same file replaces its old chunks instead of duplicating them
     filename = os.path.basename(file_path)
+    existing = collection.get(where={"source": filename})
+    if existing["ids"]:
+        collection.delete(ids=existing["ids"])
 
-    # Remove old docs from same file to avoid duplicates on re-upload
-    try:
-        existing = collection.get(where={"source": filename})
-        if existing["ids"]:
-            collection.delete(ids=existing["ids"])
-    except Exception:
-        pass
-
-    ids = [f"{filename}_chunk_{i}" for i in range(len(chunks))]
-    metadatas = [{"source": filename, "chunk": i} for i in range(len(chunks))]
-
-    collection.add(documents=chunks, ids=ids, metadatas=metadatas)
-    print(f"[INGEST] Done: {len(chunks)} chunks → '{collection_name}'")
+    collection.add(documents=docs, metadatas=metas, ids=ids)
+    print(f"[ingest] {filename}: {len(docs)} chunks -> {collection_name}")
+    return len(docs)
 
 
-def ingest_business_docs(docs_dir: str):
-    """Ingest all PDFs in the /docs folder as business knowledge."""
-    if not os.path.exists(docs_dir):
-        return
-    pdfs = [f for f in os.listdir(docs_dir) if f.lower().endswith(".pdf")]
-    if not pdfs:
-        print("[INGEST] No business documents found in /docs")
-        return
-    for pdf in pdfs:
-        path = os.path.join(docs_dir, pdf)
-        ingest_pdf(path, session_id="business")
-    print(f"[INGEST] Business knowledge loaded: {len(pdfs)} document(s)")
+def ingest_upload(file_path: str, session_id: str) -> int:
+    return ingest_pdf(file_path, session_collection_name(session_id))
 
+
+def ingest_knowledge_base(folder: str) -> list[str]:
+    """Index every PDF in the company knowledge-base folder."""
+    if not os.path.isdir(folder):
+        return []
+    pdfs = sorted(f for f in os.listdir(folder) if f.lower().endswith(".pdf"))
+    for name in pdfs:
+        try:
+            ingest_pdf(os.path.join(folder, name), BUSINESS_COLLECTION)
+        except ValueError as e:
+            print(f"[ingest] skipped {name}: {e}")
+    print(f"[ingest] knowledge base ready: {len(pdfs)} document(s)")
+    return pdfs
